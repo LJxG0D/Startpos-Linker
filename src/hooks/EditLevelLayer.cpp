@@ -2,6 +2,7 @@
 #include "../Links.hpp"
 #include "../Switcher.hpp"
 
+#include <Geode/binding/CCTextInputNode.hpp>
 #include <Geode/binding/EditLevelLayer.hpp>
 #include <Geode/binding/GJGameLevel.hpp>
 #include <Geode/modify/EditLevelLayer.hpp>
@@ -44,8 +45,15 @@ class $modify(LinkEditLevelLayer, EditLevelLayer) {
         return true;
     }
 
+    // same job as the game's closeTextInputs, which can't be called on iOS
+    void unfocusTextInputs() {
+        for (auto input : CCArrayExt<CCTextInputNode*>(m_textInputs)) {
+            input->onClickTrackNode(false);
+        }
+    }
+
     void openLinkPopup() {
-        this->closeTextInputs();
+        this->unfocusTextInputs();
         if (auto popup = LinkPopup::create(m_level)) popup->show();
     }
 
@@ -59,7 +67,7 @@ class $modify(LinkEditLevelLayer, EditLevelLayer) {
         }
 
         // keep any name or description edits before leaving the page
-        this->closeTextInputs();
+        this->unfocusTextInputs();
         this->verifyLevelName();
 
         links::markUsed(m_level);

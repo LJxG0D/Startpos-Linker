@@ -18,10 +18,18 @@ class $modify(LinkPlayLayer, PlayLayer) {
         bool m_switchedInto = false;
     };
 
+// PlayLayer::init takes an extra argument before 2.209
+#if GEODE_COMP_GD_VERSION < 22090
+    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
+        bool switchedInto = Switcher::get().isSwapTarget(level);
+
+        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+#else
     bool init(GJGameLevel* level, bool dontCreateObjects) {
         bool switchedInto = Switcher::get().isSwapTarget(level);
 
         if (!PlayLayer::init(level, dontCreateObjects)) return false;
+#endif
 
         m_fields->m_switchedInto = switchedInto;
         if (links::isCreatedLevel(level)) links::markUsed(level);

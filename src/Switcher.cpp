@@ -285,7 +285,11 @@ void Switcher::finishSwap() {
 
     m_swapping = false;
     // PlayLayer::init checks isSwapTarget while the scene is being created
+#if GEODE_COMP_GD_VERSION < 22090
+    auto scene = PlayLayer::scene(m_target, false, false);
+#else
     auto scene = PlayLayer::scene(m_target, false);
+#endif
     m_target = nullptr;
 
     CCDirector::get()->replaceScene(scene);
