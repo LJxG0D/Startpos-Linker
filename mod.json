@@ -6,11 +6,11 @@
         "mac": "2.2091",
         "ios": "2.2091"
     },
-    "id": "player.startpos-linker",
+    "id": "ljxgod.startpos-linker",
     "name": "StartPos Linker",
     "version": "v1.0.0",
-    "developer": "Player",
-    "description": "Link your start position copy to the real level and switch between them with one button or key.",
+    "developer": "LJxGOD",
+    "description": "Link your start position copy to the real level and switch between them with a set keybind.",
     "early-load": true,
     "dependencies": {
         "geode.node-ids": ">=v1.24.0"
