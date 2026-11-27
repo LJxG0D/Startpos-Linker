@@ -1,0 +1,39 @@
+{
+    "geode": "6.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "player.startpos-linker",
+    "name": "StartPos Linker",
+    "version": "v1.0.0",
+    "developer": "Player",
+    "description": "Link your start position copy to the real level and switch between them with one button or key.",
+    "early-load": true,
+    "dependencies": {
+        "geode.node-ids": ">=v1.24.0"
+    },
+    "resources": {
+        "sprites": [
+            "resources/*.png"
+        ]
+    },
+    "settings": {
+        "switch-level": {
+            "type": "keybind",
+            "name": "Switch Level",
+            "description": "While playing a level, switch between your <cy>start position copy</c> and the <cg>linked original</c>.",
+            "default": "F6",
+            "category": "gameplay",
+            "priority": 0
+        },
+        "pause-button": {
+            "type": "bool",
+            "name": "Pause Menu Button",
+            "description": "Show the switch button in the pause menu. Useful on phones and tablets.",
+            "default": true
+        }
+    }
+}
