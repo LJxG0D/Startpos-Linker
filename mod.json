@@ -8,9 +8,9 @@
     },
     "id": "ljxgod.startpos-linker",
     "name": "StartPos Linker",
-    "version": "v1.0.0",
-    "developer": "LJxGOD",
-    "description": "Link your start position copy to the real level and switch between them with a set keybind.",
+    "version": "v1.1.0",
+    "developer": "ljxgod",
+    "description": "Link your start position copy to the real level and switch between them with one button or key.",
     "early-load": true,
     "dependencies": {
         "geode.node-ids": ">=v1.24.0"
@@ -24,9 +24,9 @@
         "switch-level": {
             "type": "keybind",
             "name": "Switch Level",
-            "description": "While playing a level, switch between your <cy>start position copy</c> and the <cg>linked original</c>.",
+            "description": "Switch between your <cy>start position copy</c> and the <cg>linked original</c>, on their front pages or while playing.",
             "default": "F6",
-            "category": "gameplay",
+            "category": "universal",
             "priority": 0
         },
         "pause-button": {

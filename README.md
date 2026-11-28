@@ -29,7 +29,8 @@ Each combination builds separately, so one failing does not stop the others.
    `5.11.2`, every `gd` entry to `2.2081` and `geode.node-ids` to `>=v1.23.2` in `mod.json`, use
    SDK 5.11.2, and set `GEODE_BINDINGS_REPO_PATH` to a checkout of
    [geode-sdk/bindings](https://github.com/geode-sdk/bindings) at commit
-   `1605f500d053f8de122bf5c7dc6d17c24866e02e`:
+   `1605f500d053f8de122bf5c7dc6d17c24866e02e`. Also configure CMake with
+   `-DSKIP_BUILDING_CODEGEN=OFF`:
    ```
    geode sdk install
    geode sdk install-binaries
@@ -43,19 +44,19 @@ The [Geode getting started guide](https://docs.geode-sdk.org/getting-started/) c
 
 ## Installing
 
-Put `player.startpos-linker.geode` in the `geode/mods` folder inside your Geometry Dash folder,
+Put `ljxgod.startpos-linker.geode` in the `geode/mods` folder inside your Geometry Dash folder,
 then restart the game. Install the **Node IDs** mod if Geode asks for it.
 
 ## Making it yours
 
-In `mod.json`, change `developer` and the first half of `id` (`player.startpos-linker`) to your
+In `mod.json`, change `developer` and the first half of `id` (`ljxgod.startpos-linker`) to your
 own name. Do this **before** you start linking levels or changing settings.
 
 ## Test checklist
 
 1. Link a copy to its original; check the notification appears.
 2. Use the switch button on both front pages, and the back button afterwards.
-3. Press F6 in the copy, then again in the original.
+3. Press F6 on both front pages, then while playing the copy and the original.
 4. Quit after switching; you should land on that level's front page.
 5. Restart the game and confirm the link is still there.
 

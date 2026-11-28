@@ -1,4 +1,5 @@
 #include "../Links.hpp"
+#include "../UI.hpp"
 #include "PlayLayer.hpp"
 
 #include <Geode/binding/GJGameLevel.hpp>
@@ -30,8 +31,11 @@ class $modify(LinkPauseLayer, PauseLayer) {
             return;
         }
 
-        auto button = CCMenuItemExt::createSpriteExtraWithFilename(
-            "switch-button.png"_spr, .8f,
+        auto sprite = ui::buttonSprite("switch-icon.png"_spr);
+        sprite->setScale(.8f);
+
+        auto button = CCMenuItemExt::createSpriteExtra(
+            sprite,
             [](auto) {
                 queueInMainThread([] { switchPlayingLevel(); });
             }

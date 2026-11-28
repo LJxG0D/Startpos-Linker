@@ -31,6 +31,9 @@ public:
     // True if `level` is the one a swap is currently starting
     bool isSwapTarget(GJGameLevel* level) const { return level && m_target == level; }
 
+    // While a front page is being created: the copy it was opened from
+    GJGameLevel* pageSource() const { return m_pageSource; }
+
     // Called by the loading scene once the old level is gone
     void finishSwap();
 
@@ -69,6 +72,7 @@ private:
     LevelDownloadDelegate* m_oldDownloadDelegate = nullptr;
     LevelManagerDelegate* m_oldManagerDelegate = nullptr;
 
+    geode::Ref<GJGameLevel> m_pageSource;
     geode::Ref<GJGameLevel> m_target;
     bool m_swapping = false;
 };

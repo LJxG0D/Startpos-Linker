@@ -1,6 +1,7 @@
 #include "Switcher.hpp"
 #include "SwapLayer.hpp"
 
+#include <Geode/binding/EditLevelLayer.hpp>
 #include <Geode/binding/FMODAudioEngine.hpp>
 #include <Geode/binding/GJGameLevel.hpp>
 #include <Geode/binding/GJSearchObject.hpp>
@@ -213,10 +214,15 @@ void Switcher::showPage(GJGameLevel* level) {
     auto director = CCDirector::get();
     if (director->getIsTransitioning()) return;
 
+    auto editPage = director->getRunningScene()->getChildByType<EditLevelLayer>(0);
+
+    // LevelInfoLayer::init reads this while the scene is being created
+    m_pageSource = editPage ? editPage->m_level : nullptr;
+    auto scene = LevelInfoLayer::scene(level, false);
+    m_pageSource = nullptr;
+
     // pushed, so the back button can return to where you were
-    director->pushScene(
-        CCTransitionFade::create(.5f, LevelInfoLayer::scene(level, false))
-    );
+    director->pushScene(CCTransitionFade::create(.5f, scene));
 }
 
 bool Switcher::stillOnSameScene() const {

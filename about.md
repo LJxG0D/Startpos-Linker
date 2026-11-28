@@ -12,7 +12,7 @@ Link your **start position copy** of a level to the **real level**, then jump be
 
 * **From your copy's page:** press the **switch button** (arrows) to open the real level's page.
 * **From the real level's page:** press the switch button on the left side to return to your copy.
-* **While playing:** press **F6** to swap between the two. You can change the key in the mod settings.
+* **While playing or on either front page:** press **F6** to swap between the two. You can change the key in the mod settings.
 * **On touch devices:** use the switch button in the pause menu.
 
 ## Good to know

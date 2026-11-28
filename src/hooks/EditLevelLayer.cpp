@@ -1,6 +1,7 @@
 #include "../LinkPopup.hpp"
 #include "../Links.hpp"
 #include "../Switcher.hpp"
+#include "../UI.hpp"
 
 #include <Geode/binding/CCTextInputNode.hpp>
 #include <Geode/binding/EditLevelLayer.hpp>
@@ -25,15 +26,15 @@ class $modify(LinkEditLevelLayer, EditLevelLayer) {
                 ->setAxisAlignment(AxisAlignment::Start)
         );
 
-        auto switchButton = CCMenuItemExt::createSpriteExtraWithFilename(
-            "switch-button.png"_spr, 1.f,
+        auto switchButton = CCMenuItemExt::createSpriteExtra(
+            ui::buttonSprite("switch-icon.png"_spr),
             [this](auto) { this->openLinkedLevel(); }
         );
         switchButton->setID("switch-button"_spr);
         menu->addChild(switchButton);
 
-        auto linkButton = CCMenuItemExt::createSpriteExtraWithFilename(
-            "link-button.png"_spr, 1.f,
+        auto linkButton = CCMenuItemExt::createSpriteExtra(
+            ui::buttonSprite("link-icon.png"_spr),
             [this](auto) { this->openLinkPopup(); }
         );
         linkButton->setID("link-button"_spr);
@@ -41,6 +42,8 @@ class $modify(LinkEditLevelLayer, EditLevelLayer) {
 
         menu->updateLayout();
         this->addChild(menu, 10);
+
+        ui::listenForSwitchKey(this, [this] { this->openLinkedLevel(); });
 
         return true;
     }
