@@ -17,10 +17,13 @@ jobs:
           node_ids: ">=v1.23.2"
           # last game bindings made before Geode moved on from 2.2081
           bindings: "1605f500d053f8de122bf5c7dc6d17c24866e02e"
+          # the downloadable Codegen is too new for these bindings, so build theirs
+          configure_args: "-DSKIP_BUILDING_CODEGEN=OFF"
         - version: "2.2091"
           sdk: "6.0.0"
           node_ids: ">=v1.24.0"
           bindings: ""
+          configure_args: ""
 
         config:
         - name: Windows
@@ -66,6 +69,7 @@ jobs:
         with:
           bindings-ref: ${{ matrix.gd.bindings }}
           target: ${{ matrix.config.target }}
+          configure-args: ${{ matrix.gd.configure_args }}
 
       - uses: actions/upload-artifact@v7
         with:
