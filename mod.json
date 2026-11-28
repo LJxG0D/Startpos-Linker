@@ -9,8 +9,8 @@
     "id": "ljxgod.startpos-linker",
     "name": "StartPos Linker",
     "version": "v1.1.0",
-    "developer": "ljxgod",
-    "description": "Link your start position copy to the real level and switch between them with one button or key.",
+    "developer": "LJxGOD",
+    "description": "Link your start position copy to the real level and switch between them with a set keybind.",
     "early-load": true,
     "dependencies": {
         "geode.node-ids": ">=v1.24.0"
