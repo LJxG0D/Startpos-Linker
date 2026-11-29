@@ -75,3 +75,34 @@ jobs:
         with:
           name: ${{ matrix.config.name }}-GD-${{ matrix.gd.version }}
           path: ${{ steps.build.outputs.build-output }}
+
+  # one download per game version, with a folder for each device
+  package:
+    needs: build
+    strategy:
+      matrix:
+        gd: ["2.2081", "2.2091"]
+
+    name: Package for GD ${{ matrix.gd }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*-GD-${{ matrix.gd }}"
+          path: downloads
+
+      - name: Sort the builds into device folders
+        shell: bash
+        env:
+          GD: ${{ matrix.gd }}
+        run: |
+          for device in Windows macOS iOS Android32 Android64; do
+            mkdir -p "package/$device"
+            cp "downloads/$device-GD-$GD"/*.geode "package/$device/"
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: GD-${{ matrix.gd }}
+          path: package
