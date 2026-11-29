@@ -7,8 +7,8 @@ using namespace geode::prelude;
 
 namespace ui {
     CCSprite* buttonSprite(char const* iconFile) {
-        // the same texture the game uses behind its square green buttons
-        auto background = CCSprite::create("GJ_button_01.png");
+        // dark square with a white outline, to match clean texture packs
+        auto background = CCSprite::create("button-bg.png"_spr);
 
         auto icon = CCSprite::create(iconFile);
         icon->setPosition(background->getContentSize() / 2);

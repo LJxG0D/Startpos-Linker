@@ -1,6 +1,5 @@
-# 1.1.0
-- The switch keybind now also works on both levels' front pages
-- Buttons now use the game's own button texture
-
 # 1.0.0
 - First release
+- Link a start position copy to the original level by its ID
+- Switch between the two with a button on either front page or in the pause menu
+- Switch with a keybind while playing or on either front page

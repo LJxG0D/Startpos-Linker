@@ -10,21 +10,28 @@
 
 using namespace geode::prelude;
 
-// Front page of a created level: link button and switch button, bottom left
+// Front page of a created level: switch button and link button
 class $modify(LinkEditLevelLayer, EditLevelLayer) {
     bool init(GJGameLevel* level) {
         if (!EditLevelLayer::init(level)) return false;
 
         auto menu = CCMenu::create();
         menu->setID("buttons-menu"_spr);
-        menu->setAnchorPoint({ 0.f, 0.f });
-        menu->setPosition({ 8.f, 8.f });
-        menu->setContentSize({ 100.f, 44.f });
-        menu->setLayout(
-            RowLayout::create()
-                ->setGap(8.f)
-                ->setAxisAlignment(AxisAlignment::Start)
-        );
+        // menus ignore their anchor point unless told otherwise
+        menu->ignoreAnchorPointForPosition(false);
+        menu->setAnchorPoint({ .5f, .5f });
+        menu->setContentSize({ 85.f, 40.f });
+        menu->setLayout(RowLayout::create()->setGap(5.f));
+
+        // to the right of the share button, bottom edges level. Narrow screens (such as tablets)
+        // have no room there, so the buttons go underneath it instead
+        auto winSize = CCDirector::get()->getWinSize();
+        bool wide = winSize.width >= 518.f;
+        menu->setScale(wide ? .75f : .7f);
+        menu->setPosition({
+            winSize.width / 2 + (wide ? 178.f : 103.f),
+            winSize.height / 2 - (wide ? 47.f : 79.f)
+        });
 
         auto switchButton = CCMenuItemExt::createSpriteExtra(
             ui::buttonSprite("switch-icon.png"_spr),

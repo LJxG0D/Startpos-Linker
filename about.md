@@ -5,7 +5,7 @@ Link your **start position copy** of a level to the **real level**, then jump be
 ## Setup
 
 1. Copy a level into your created levels and add your start positions.
-2. Open the copy's page and press the **link button** (chain, bottom left).
+2. Open the copy's page and press the **link button** (chain, next to the share button).
 3. Check the level ID (it is filled in for you when possible) and press **Link**.
 
 ## Switching
