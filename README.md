@@ -1,72 +1,86 @@
+<p align="center">
+  <img src="logo.png" width="160" alt="StartPos Linker logo">
+</p>
+
 # StartPos Linker
 
-A Geode mod for Geometry Dash **2.2081** (Geode **5.11.2**) and **2.2091** (Geode **6.0.0**) that links a start position copy
-in your created levels to the original online level, so you can switch between them.
+A [Geode](https://geode-sdk.org) mod for Geometry Dash that links your **start position copy** of a level to the **original level**, so you can switch between them with one button or key. No more searching for the level every time you go from practicing to real attempts.
 
-How to use the mod in game is described in [about.md](about.md).
+## Features
 
-## Building
+- Link any of your created levels to an online level using its **level ID**
+- Switch between the two front pages with a button or a key
+- Switch while playing with a key or from the pause menu
+- Links are saved, so you only set them up once
+- Buttons use the game's textures, with a white-outlined style for the [GDClean](https://github.com/Asky740/gdclean) texture pack
 
-This project is source code. It has to be compiled into a `.geode` file before the game can load it.
+## Requirements
 
-### Option A: build on GitHub (nothing to install)
+| Geometry Dash | Geode | Devices |
+| --- | --- | --- |
+| 2.2081 | 5.11.2 or a newer 5.x | Windows, macOS, iOS, Android |
+| 2.2091 | 6.0.0 or a newer 6.x | Windows, macOS, iOS, Android |
 
-1. Create a new GitHub repository.
-2. Upload everything in this folder, **including the hidden `.github` folder**.
-   Dragging files into the website can skip hidden folders. If it does, use
-   "Add file > Create new file", name it `.github/workflows/build.yml` and paste in the contents.
-3. Open the **Actions** tab and wait for "Build Geode Mod" to finish.
-4. At the bottom of the finished run, download the artifact for your device and game version
-   (for example `Windows-GD-2.2081`) and unzip it.
+You also need the **Node IDs** mod. Install it from the in-game Geode menu if you don't have it.
 
-Each combination builds separately, so one failing does not stop the others.
+## Installation
 
-### Option B: build on your computer
+1. Install [Geode](https://geode-sdk.org/install) if you haven't already.
+2. Go to the [**Releases**](../../releases) page and download the file for your device and game version. For example, `Windows-GD-2.2081.zip` is for Windows on 2.2081. On Android, pick `Android64` for most phones, or `Android32` for older 32-bit ones.
+3. Unzip it to get `ljxgod.startpos-linker.geode`.
+4. Put that file in your Geode mods folder. On Windows, this is `geode/mods` inside your Geometry Dash folder.
+5. Restart the game.
 
-1. Install a C++ compiler (Visual Studio 2022 with "Desktop development with C++" on Windows),
-   CMake, and the [Geode CLI](https://docs.geode-sdk.org/getting-started/geode-cli).
-2. Set up the SDK. These steps and `mod.json` target **2.2091**. For 2.2081, change `geode` to
-   `5.11.2`, every `gd` entry to `2.2081` and `geode.node-ids` to `>=v1.23.2` in `mod.json`, use
-   SDK 5.11.2, and set `GEODE_BINDINGS_REPO_PATH` to a checkout of
-   [geode-sdk/bindings](https://github.com/geode-sdk/bindings) at commit
-   `1605f500d053f8de122bf5c7dc6d17c24866e02e`. Also configure CMake with
-   `-DSKIP_BUILDING_CODEGEN=OFF`:
-   ```
-   geode sdk install
-   geode sdk install-binaries
-   ```
-3. In this folder:
-   ```
-   geode build
-   ```
+## How to use
 
-The [Geode getting started guide](https://docs.geode-sdk.org/getting-started/) covers each platform.
+### 1. Make your copy
 
-## Installing
+Copy the level you want to practice into your created levels, and add your start positions.
 
-Put `ljxgod.startpos-linker.geode` in the `geode/mods` folder inside your Geometry Dash folder,
-then restart the game. Install the **Node IDs** mod if Geode asks for it.
+### 2. Link it
 
-## Making it yours
+Open your copy's page and press the **link button** (chain icon) next to the share button. The original level's ID is usually filled in for you. Check it, or type it in, then press **Link**.
 
-In `mod.json`, change `developer` and the first half of `id` (`ljxgod.startpos-linker`) to your
-own name. Do this **before** you start linking levels or changing settings.
+### 3. Switch
 
-## Test checklist
-
-1. Link a copy to its original; check the notification appears.
-2. Use the switch button on both front pages, and the back button afterwards.
-3. Press F6 on both front pages, then while playing the copy and the original.
-4. Quit after switching; you should land on that level's front page.
-5. Restart the game and confirm the link is still there.
-
-## Files
-
-| Path | Purpose |
+| Where you are | How to switch |
 | --- | --- |
-| `src/Links.*` | Saving and finding links |
-| `src/Switcher.*` | Downloading and switching levels |
-| `src/SwapLayer.*` | Loading screen between two levels |
-| `src/LinkPopup.*` | Level ID popup |
-| `src/hooks/` | Changes to the game's menus and gameplay |
-| `resources/`, `logo.png` | Button and mod icons |
+| Your copy's page | Press the **switch button** (arrows icon) or **S** |
+| The original level's page | Press the switch button on the left side, or **S** |
+| Playing either level | Press **S** |
+| Pause menu | Press the switch button |
+
+To change or remove a link, press the link button again.
+
+## Settings
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Switch Level | The key that switches between your copy and the original | S |
+| Pause Menu Button | Shows the switch button in the pause menu, which is useful on phones and tablets | On |
+
+## Good to know
+
+- Switching while playing quits the current level and starts the other one **from the beginning**.
+- You need to be online the first time, so the original level can be downloaded.
+- If you link several copies to the same level, switching back opens the one you used last. After restarting the game, it may pick a different one.
+- **If you disable or uninstall the mod, your links are removed the next time the game saves.** Your levels are not affected, but you'll need to link them again.
+- The GDClean button style depends on the pack's file name, so keep "GDClean" in it.
+
+## Reporting a problem
+
+Open an [issue](../../issues) and include your device, game version, Geode version, what you were doing, and a screenshot or crash log if you have one.
+
+## Building from source
+
+With the [Geode CLI and SDK](https://docs.geode-sdk.org/getting-started/) set up, run this in the project folder:
+
+```
+geode build
+```
+
+The project is set up for Geometry Dash 2.2091. The [build workflow](.github/workflows/build.yml) builds both supported game versions on GitHub, and shows the changes needed for 2.2081.
+
+## Credits
+
+Made by **LJxGOD**.
