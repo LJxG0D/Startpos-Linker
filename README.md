@@ -26,8 +26,8 @@ You also need the **Node IDs** mod. Install it from the in-game Geode menu if yo
 ## Installation
 
 1. Install [Geode](https://geode-sdk.org/install) if you haven't already.
-2. Go to the [**Releases**](../../releases) page and download the file for your device and game version. For example, `Windows-GD-2.2081.zip` is for Windows on 2.2081. On Android, pick `Android64` for most phones, or `Android32` for older 32-bit ones.
-3. Unzip it to get `ljxgod.startpos-linker.geode`.
+2. Go to the [**Releases**](../../releases) page and download the zip for your game version: `GD-2.2081.zip` or `GD-2.2091.zip`.
+3. Unzip it and open the folder for your device. On Android, pick `Android64` for most phones, or `Android32` for older 32-bit ones. The file you need is `ljxgod.startpos-linker.geode`.
 4. Put that file in your Geode mods folder. On Windows, this is `geode/mods` inside your Geometry Dash folder.
 5. Restart the game.
 
